@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10232b">
+  <meta name="description" content="Mapa interativo do Brasil com pesquisa de notícias, vídeos e checagens.">
+  <title>Atlas Brasil · Painel interativo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="map-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>Atlas <b>Brasil</b></span></div>
+    <span class="badge"><i></i> Painel público</span>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">MAPA INTERATIVO / BRASIL</p>
+      <h1>Explore o Brasil.</h1>
+      <p>Selecione dois pontos e acompanhe notícias, vídeos e checagens sobre os locais.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="panel-heading"><div><p class="eyebrow">01 / TERRITÓRIO</p><h2 id="map-title">Mapa do Brasil</h2></div><button id="clear" class="quiet" type="button">Limpar</button></div>
+        <div class="map-surface">
+          <svg id="map" viewBox="0 0 440 420" role="group" aria-label="Mapa dos estados do Brasil. Selecione origem e destino.">
+            <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#29434a" stroke-width="1"/></pattern></defs>
+            <rect width="440" height="420" fill="url(#grid)"/>
+            <g id="states"></g><g id="map-overlay" pointer-events="none"></g>
+          </svg>
+          <span class="map-caption">BR / 27 UNIDADES FEDERATIVAS</span>
+        </div>
+        <p class="hint">Toque ou clique em dois estados. A linha mostra a ligação visual.</p>
+        <div class="selection">
+          <div><span class="dot origin"></span><span>Origem</span><strong id="origin">Não selecionada</strong></div>
+          <div><span class="dot destination"></span><span>Destino</span><strong id="destination">Não selecionado</strong></div>
+        </div>
+        <button id="go-research" class="mobile-only primary" type="button">Ver pesquisa ↓</button>
+      </section>
+      <section class="panel research-panel" id="research" aria-labelledby="research-title">
+        <div class="panel-heading"><div><p class="eyebrow">02 / PESQUISA</p><h2 id="research-title">Notícias e vídeos</h2></div></div>
+        <form id="search-form">
+          <label for="topic">Tema da pesquisa</label>
+          <div class="search-row"><input id="topic" value="Brasil" maxlength="100" placeholder="Ex. transporte"><button class="primary" type="submit">Pesquisar</button></div>
+          <label for="hours">Período dos vídeos</label>
+          <select id="hours"><option value="1">Última hora</option><option value="6">Últimas 6 horas</option><option value="16" selected>Últimas 16 horas</option></select>
+        </form>
+        <div class="tabs" role="tablist" aria-label="Resultados">
+          <button role="tab" id="tab-news" data-tab="news" aria-selected="true">Notícias</button>
+          <button role="tab" id="tab-videos" data-tab="videos" aria-selected="false">Vídeos</button>
+          <button role="tab" id="tab-checks" data-tab="checks" aria-selected="false">Checagens</button>
+        </div>
+        <div id="results" role="tabpanel" aria-labelledby="tab-news">
+          <p id="status" class="status" aria-live="polite">Preparando pesquisa…</p>
+          <div id="cards"></div>
+        </div>
+      </section>
+    </div>
+    <footer>Fontes públicas · Vídeos de até 16 horas de duração · Checagens exigem leitura das fontes</footer>
+  </main>
+</body>
+</html>
